@@ -1,75 +1,158 @@
-# React + TypeScript + Vite
+# WebIQ – Website Quality Intelligence Platform
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A full-stack web application that analyzes website quality, performance, SEO, accessibility, and security — all from one dashboard.
 
-Currently, two official plugins are available:
+WebIQ helps developers understand website health, identify potential issues, and improve their websites through actionable recommendations.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## 🚀 Features
 
-## React Compiler
+- **Website Performance Analysis** – Analyze website performance using Google PageSpeed Insights.
+- **SEO Analysis** – Evaluate important SEO metrics.
+- **Accessibility Analysis** – Check accessibility scores and identify improvement areas.
+- **Best Practices Analysis** – Review website best-practice scores.
+- **Security Analysis** – Analyze website security-related information.
+- **Smart Recommendations** – Get actionable suggestions based on analysis results.
+- **Dashboard** – View website quality scores and analysis summaries.
+- **Audit History** – Save, view, and delete previous website audits.
+- **Detailed Reports** – View individual audit reports with scores and metrics.
+- **MongoDB Integration** – Store audit records persistently.
+- **Dark & Light Mode** – Switch between application themes.
+- **Responsive UI** – Designed for a clean experience across screen sizes.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## 🛠️ Tech Stack
 
-## Expanding the ESLint configuration
+### Frontend
+- React
+- TypeScript
+- Vite
+- Tailwind CSS
+- React Router
+- Lucide React
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+### Backend
+- Node.js
+- Express.js
+- MongoDB
+- Mongoose
+- Google PageSpeed Insights API
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+## 📁 Project Structure
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```text
+web-quality-intelligence/
+│
+├── backend/
+│   ├── models/
+│   │   └── Audit.js
+│   ├── server.js
+│   ├── package.json
+│   └── .gitignore
+│
+├── public/
+│
+├── src/
+│   ├── assets/
+│   ├── components/
+│   ├── context/
+│   ├── pages/
+│   ├── App.tsx
+│   ├── App.css
+│   └── index.css
+│
+├── .gitignore
+├── package.json
+└── README.md
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+## ⚙️ Getting Started
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+Follow these steps to run WebIQ locally.
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+### 1. Clone the repository
 
+```bash
+git clone https://github.com/akashsah706/web-quality-intelligence.git
 ```
+
+### 2. Navigate to the project
+
+```bash
+cd web-quality-intelligence
+```
+
+### 3. Install frontend dependencies
+
+```bash
+npm install
+```
+
+### 4. Install backend dependencies
+
+```bash
+cd backend
+npm install
+```
+
+### 5. Configure environment variables
+
+Create a `.env` file inside the `backend` folder.
+
+Add the required Google PageSpeed API key and MongoDB connection string using the exact variable names expected by `backend/server.js`.
+
+**Important:** Never upload your `.env` file or expose API keys and database credentials publicly.
+
+### 6. Start the backend
+
+From the backend folder:
+
+```bash
+npm run dev
+```
+
+The backend runs at:
+
+```text
+http://localhost:5000
+```
+
+### 7. Start the frontend
+
+Open another terminal in the project root:
+
+```bash
+npm run dev
+```
+
+Open the local development URL shown in your terminal, usually:
+
+```text
+http://localhost:5173
+```
+
+## 📊 Application Modules
+
+| Module | Description |
+|---|---|
+| Dashboard | Website health overview |
+| Website Analyzer | Analyze website quality |
+| Audit History | Manage saved audits |
+| Detailed Reports | View individual analysis results |
+| Settings | Manage application preferences |
+
+## 🔮 Future Improvements
+
+- User authentication and authorization
+- Scheduled website monitoring
+- Historical performance comparisons
+- Automated email reports
+- More advanced security checks
+
+## 👨‍💻 Developer
+
+**Akash Sah**
+
+GitHub: [@akashsah706](https://github.com/akashsah706)
+
+## 📄 License
+
+This project is open-source and available under the MIT License.
